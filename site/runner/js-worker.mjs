@@ -1,5 +1,5 @@
-// Worker de JavaScript: se crea uno nuevo para cada ejecución y el hilo
-// principal lo termina al acabar o si se pasa del tiempo.
+// JavaScript worker: a new one is created for every run, and the main thread
+// terminates it when the run ends or takes too long.
 import { runJsTests } from "./js-harness.mjs";
 
 self.onmessage = ({ data }) => {

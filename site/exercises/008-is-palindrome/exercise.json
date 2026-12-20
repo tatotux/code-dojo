@@ -1,0 +1,47 @@
+{
+  "id": "008-is-palindrome",
+  "level": 3,
+  "title": {
+    "es": "¿Es palíndromo?",
+    "en": "Is it a palindrome?"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "isPalindrome",
+    "python": "is_palindrome"
+  },
+  "tests": [
+    {
+      "args": [
+        "oso"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "hola"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "Anita lava la tina"
+      ],
+      "expected": true,
+      "hint": {
+        "es": "Ignora los espacios y las mayúsculas.",
+        "en": "Ignore spaces and uppercase."
+      }
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    }
+  ]
+}

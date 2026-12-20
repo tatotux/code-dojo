@@ -1,6 +1,6 @@
-// Arnés de pruebas para JavaScript. Corre dentro de un Web Worker, en el
-// navegador de cada persona (o en Node con scripts/validate.mjs).
-// El hilo principal mide el tiempo y termina el worker si hay un ciclo infinito.
+// JavaScript test harness. Runs inside a Web Worker, in each learner's
+// browser (or in Node through scripts/validate.mjs). The main thread keeps
+// time and terminates the worker if there is an infinite loop.
 
 const MAX_OUTPUT = 10_000;
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
@@ -10,7 +10,7 @@ function show(value, depth = 0) {
   if (typeof value === "string") return JSON.stringify(value);
   if (typeof value === "number" || typeof value === "boolean" || value === null) return String(value);
   if (typeof value === "bigint") return `${value}n`;
-  if (typeof value === "function") return "[función]";
+  if (typeof value === "function") return "[function]";
   if (typeof value === "symbol") return String(value);
   if (depth > 3) return "…";
   if (Array.isArray(value)) return `[${value.map((v) => show(v, depth + 1)).join(", ")}]`;
@@ -55,8 +55,8 @@ function cleanOutput(text) {
   return text.replace(/\r\n/g, "\n").split("\n").map((l) => l.trimEnd()).join("\n").replace(/^\n+|\n+$/g, "");
 }
 
-// Línea donde empieza el código de la persona dentro de `new Function`.
-// Cada navegador envuelve el código distinto, así que lo medimos.
+// Line where the learner's code starts inside `new Function`.
+// Each browser wraps the code differently, so we measure it.
 const LINE_OFFSET = (() => {
   try {
     new Function("throw new Error('x')")();
@@ -78,7 +78,7 @@ function lineFromStack(stack, offset) {
 
 function errorInfo(err) {
   if (!(err instanceof Error)) {
-    return { type: "Error", message: `Se lanzó un valor que no es un error: ${short(show(err))}`, line: null };
+    return { type: "Error", message: `A value that is not an error was thrown: ${short(show(err))}`, line: null };
   }
   const line = LINE_OFFSET === null || err.name === "SyntaxError" ? null : lineFromStack(err.stack, LINE_OFFSET);
   return { type: err.name, message: err.message, line };
@@ -116,10 +116,10 @@ export function runJsTests(code, exercise, report) {
   const kind = exercise.kind ?? "function";
   const fnName = exercise.function?.javascript;
   if (kind === "function" && !IDENTIFIER.test(fnName ?? "")) {
-    throw new Error("exercise.json: function.javascript no es un nombre válido");
+    throw new Error("exercise.json: function.javascript is not a valid name");
   }
 
-  // Si `prompt` o `alert` no existen (en un worker no existen), damos un error claro.
+  // `prompt` and `alert` don't exist in a worker, so we pass versions with a clear error.
   const tail = kind === "function"
     ? `\n;return (typeof ${fnName} === "function") ? ${fnName} : undefined;`
     : "\n;";

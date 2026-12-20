@@ -1,9 +1,9 @@
-// Mini lector de Markdown para los enunciados. Construye elementos del DOM
-// con textContent: nunca convierte texto en HTML, así que un enunciado con
-// <script> o atributos raros se muestra como texto y no se ejecuta.
+// Tiny Markdown renderer for exercise statements. It builds DOM elements
+// with textContent and never turns text into HTML, so a statement with
+// <script> or odd attributes shows up as text and never runs.
 //
-// Soporta: títulos (#, ##, ###), párrafos, listas (- y 1.), citas (>),
-// bloques de código (```), `código`, **negrita**, *cursiva* y enlaces https.
+// Supports: headings (#, ##, ###), paragraphs, lists (- and 1.), quotes (>),
+// code blocks (```), `code`, **bold**, *italic* and https links.
 
 export function renderMarkdown(doc, source) {
   const root = doc.createDocumentFragment();
@@ -100,7 +100,7 @@ function inline(doc, parent, text) {
 
 function link(doc, label, href) {
   let url = null;
-  try { url = new URL(href); } catch { /* no es una URL completa */ }
+  try { url = new URL(href); } catch { /* not a full URL */ }
   if (!url || url.protocol !== "https:") return doc.createTextNode(label);
   const a = doc.createElement("a");
   a.href = url.href;

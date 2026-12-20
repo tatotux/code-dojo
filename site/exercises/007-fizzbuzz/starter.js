@@ -1,5 +1,5 @@
 function fizzbuzz(n) {
-  const resultado = [];
-  // Tu código aquí
-  return resultado;
+  const result = [];
+  // Your code here
+  return result;
 }

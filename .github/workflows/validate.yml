@@ -1,4 +1,4 @@
-name: Validar ejercicios
+name: Validate exercises
 
 on:
   pull_request:

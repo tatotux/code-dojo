@@ -1,5 +1,5 @@
-// Genera site/exercises/index.json a partir de cada exercise.json.
-// Uso: node scripts/build-index.mjs   (o --check para solo verificar)
+// Builds site/exercises/index.json from every exercise.json.
+// Usage: node scripts/build-index.mjs   (or --check to only verify)
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,12 +22,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (process.argv.includes("--check")) {
     const current = await readFile(path, "utf8").catch(() => "");
     if (current !== text) {
-      console.error("index.json está desactualizado. Corre: node scripts/build-index.mjs");
+      console.error("index.json is out of date. Run: node scripts/build-index.mjs");
       process.exit(1);
     }
-    console.log("index.json al día");
+    console.log("index.json is up to date");
   } else {
     await writeFile(path, text);
-    console.log(`index.json escrito con ${JSON.parse(text).exercises.length} ejercicios`);
+    console.log(`index.json written with ${JSON.parse(text).exercises.length} exercises`);
   }
 }

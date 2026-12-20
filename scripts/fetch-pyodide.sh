@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Descarga Pyodide desde el registro oficial de npm y copia solo los archivos
-# que el sitio necesita a site/vendor/pyodide/. Se corre antes de publicar
-# (también sirve como "build command" en Cloudflare Pages).
+# Downloads Pyodide from the official npm registry and copies only the files
+# the site needs into site/vendor/pyodide/. Run it before publishing
+# (it is also part of the Cloudflare Pages build command).
 set -euo pipefail
 
 PYODIDE_VERSION="314.0.8"
@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/site/vendor/pyodide"
 
 if [[ -f "$DEST/VERSION" && "$(cat "$DEST/VERSION")" == "$PYODIDE_VERSION" ]]; then
-  echo "Pyodide $PYODIDE_VERSION ya está en $DEST"
+  echo "Pyodide $PYODIDE_VERSION is already in $DEST"
   exit 0
 fi
 
@@ -23,4 +23,4 @@ for f in pyodide.mjs pyodide.asm.mjs pyodide.asm.wasm python_stdlib.zip pyodide-
   cp "$TMP/package/$f" "$DEST/$f"
 done
 echo "$PYODIDE_VERSION" > "$DEST/VERSION"
-echo "Pyodide $PYODIDE_VERSION copiado a $DEST"
+echo "Pyodide $PYODIDE_VERSION copied to $DEST"

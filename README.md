@@ -1,201 +1,205 @@
-# code-dojo · Práctica de código de tatotux.dev
+# code-dojo · Code practice from tatotux.dev
 
-Ejercicios gratis para aprender a programar desde cero, en JavaScript y Python
-(y más lenguajes después). Es un sitio estático: **no hay servidor que ejecute
-código, no hay base de datos y no hay cuentas.** El código de cada persona corre
-en su propio navegador y su progreso queda en ese navegador.
+Free exercises to learn programming from scratch, in JavaScript and Python
+(more languages later). It is a static site: **there is no server that runs
+code, no database and no accounts.** Each learner's code runs in their own
+browser, and their progress stays in that browser.
 
-## Cómo funciona
+The interface and every exercise come in English and Spanish. English is the
+default; Spanish is picked automatically when the browser is set to Spanish,
+and anyone can switch in the top bar.
 
-- **Ejercicios:** archivos en `site/exercises/`, en este repositorio público.
-  Agregar un ejercicio es abrir un pull request.
-- **JavaScript:** corre en un Web Worker nuevo por cada intento. Si se pasa de
-  3 segundos (por ejemplo, un ciclo infinito), la página lo termina.
-- **Python:** corre con [Pyodide](https://pyodide.org) (Python compilado a
-  WebAssembly) dentro de un Web Worker. Se carga una sola vez (unos 12 MB) y se
-  reutiliza. Si un intento se pasa de 5 segundos, se interrumpe.
-- **Resultados amables:** cada prueba dice qué se esperaba, qué devolvió el
-  código, en qué línea estuvo el error y una explicación sencilla (por ejemplo,
-  "¿usaste print en vez de return?").
-- **Progreso:** en `localStorage` del navegador. Sin correo, sin contraseña.
-- **Idiomas:** la interfaz y los enunciados están en español e inglés.
+## How it works
 
-## Probarlo en tu computadora
+- **Exercises:** files in `site/exercises/`, in this public repository.
+  Adding an exercise means opening a pull request.
+- **JavaScript:** runs in a fresh Web Worker for every attempt. If it takes
+  more than 3 seconds (for example, an infinite loop), the page stops it.
+- **Python:** runs with [Pyodide](https://pyodide.org) (Python compiled to
+  WebAssembly) inside a Web Worker. It loads once (about 12 MB) and is reused.
+  An attempt that takes more than 5 seconds is interrupted.
+- **Friendly results:** every test shows what was expected, what the code
+  returned, the line of the error and a plain explanation (for example, "did
+  you use print instead of return?").
+- **Progress:** kept in the browser's `localStorage`. No email, no password.
 
-Necesitas Node 20 o más nuevo.
+## Run it locally
+
+You need Node 20 or newer.
 
 ```bash
-npm run setup      # descarga Pyodide desde npm a site/vendor/pyodide (una vez)
-npm run dev        # http://localhost:8788 con las mismas cabeceras que en producción
-npm run validate   # revisa todos los ejercicios y corre las soluciones
-npm test           # prueba el arnés con errores típicos de principiantes
+npm run setup      # downloads Pyodide from npm into site/vendor/pyodide (once)
+npm run dev        # http://localhost:8788 with the same headers as production
+npm run validate   # checks every exercise and runs the reference solutions
+npm test           # tests the harnesses with typical beginner mistakes
 ```
 
-## Estructura
+## Layout
 
 ```
-site/                    ← lo que se publica (carpeta de salida en Cloudflare Pages)
-  index.html, app.js     ← la página
-  i18n.js                ← textos y explicaciones de errores (es/en)
-  md.js                  ← Markdown → DOM, sin HTML (no se puede inyectar código)
-  runner.js              ← crea los workers, mide el tiempo y corta
-  runner/                ← los workers y los arneses de pruebas
-  exercises/             ← los ejercicios
-  vendor/pyodide/        ← Pyodide (se descarga con npm run setup, no va en git)
-  _headers               ← cabeceras de seguridad para Cloudflare Pages
-solutions/               ← soluciones de referencia (no se publican)
-scripts/                 ← validar, probar, servidor local, descargar Pyodide
+site/                    ← what gets published (Cloudflare Pages output directory)
+  index.html, app.js     ← the page
+  i18n.js                ← interface text and error explanations (en/es)
+  md.js                  ← Markdown → DOM, never HTML (no code injection)
+  runner.js              ← creates the workers, keeps time and stops runs
+  runner/                ← the workers and the test harnesses
+  exercises/             ← the exercises
+  vendor/pyodide/        ← Pyodide (downloaded by npm run setup, not in git)
+  _headers               ← security headers for Cloudflare Pages
+solutions/               ← reference solutions (not published)
+scripts/                 ← validate, test, local server, Pyodide download
 ```
 
-## Formato de un ejercicio
+## Exercise format
 
-Cada ejercicio es una carpeta `site/exercises/NNN-nombre/`:
+Each exercise is a folder `site/exercises/NNN-name/`:
 
-| Archivo | Qué tiene |
+| File | Contents |
 |---|---|
-| `exercise.json` | Nivel, títulos, nombre de la función por lenguaje y las pruebas |
-| `README.es.md`, `README.en.md` | El enunciado en español e inglés |
-| `starter.js`, `starter.py` | El código con el que empieza la persona |
-| `solutions/NNN-nombre/solution.js`, `.py` | La solución (fuera de `site/`, no se publica) |
+| `exercise.json` | Level, titles, function name per language, and the tests |
+| `README.en.md`, `README.es.md` | The statement in English and Spanish |
+| `starter.js`, `starter.py` | The code the learner starts from |
+| `solutions/NNN-name/solution.js`, `.py` | The solution (outside `site/`, not published) |
 
-Ejemplo de `exercise.json` para un ejercicio con función:
+Example `exercise.json` for a function exercise:
 
 ```json
 {
-  "id": "003-es-par",
+  "id": "003-is-even",
   "level": 1,
-  "title": { "es": "¿Es par?", "en": "Is it even?" },
+  "title": { "en": "Is it even?", "es": "¿Es par?" },
   "languages": ["javascript", "python"],
   "kind": "function",
-  "function": { "javascript": "esPar", "python": "es_par" },
+  "function": { "javascript": "isEven", "python": "is_even" },
   "tests": [
     { "args": [4], "expected": true },
-    { "args": [0], "expected": true, "hint": { "es": "El cero también es par.", "en": "Zero is even too." } }
+    { "args": [0], "expected": true, "hint": { "en": "Zero is even too.", "es": "El cero también es par." } }
   ]
 }
 ```
 
-Para los primeros ejercicios, donde se aprende a mostrar texto, se usa
-`"kind": "stdout"` y cada prueba dice qué texto debe mostrarse:
-`{ "stdout": "Hola, mundo" }`.
+For the very first exercises, where learners practice printing text, use
+`"kind": "stdout"` and give each test the text to print:
+`{ "stdout": "Hello, world" }`.
 
-- `level`: 1 Primeros pasos, 2 Básico, 3 Intermedio, 4 Avanzado, 5 Experto.
-- `args` y `expected` son JSON, así sirven igual para todos los lenguajes.
-- `hint` es opcional y aparece cuando esa prueba falla.
-- Los enunciados aceptan Markdown sencillo: títulos, listas, citas, código y
-  enlaces `https`. Nunca HTML.
+- `level`: 1 First steps, 2 Basic, 3 Intermediate, 4 Advanced, 5 Expert.
+- `args` and `expected` are JSON, so they work the same for every language.
+- `hint` is optional and shows when that test fails.
+- Statements accept simple Markdown: headings, lists, quotes, code and
+  `https` links. Never HTML.
 
-### Agregar un ejercicio
+### Adding an exercise
 
-1. Copia una carpeta parecida y cambia el número y el nombre.
-2. Escribe el enunciado, el código inicial y la solución en cada lenguaje.
-3. Corre `npm run index` y `npm run validate`.
-4. Abre un pull request. GitHub Actions valida todo de nuevo.
+1. Copy a similar folder and change the number and the name.
+2. Write the statement (English and Spanish), the starter code and the
+   solution for each language.
+3. Run `npm run index` and `npm run validate`.
+4. Open a pull request. GitHub Actions validates everything again.
 
-## Seguridad
+## Security
 
-La idea central: **no hay nada en un servidor que se pueda atacar.** Son
-archivos estáticos en Cloudflare, y el único código que corre es el de cada
-persona, en su propio navegador.
+The core idea: **there is nothing on a server to attack.** It is static files
+on Cloudflare, and the only code that runs is each learner's, in their own
+browser.
 
-Qué se hizo:
+What is in place:
 
-- **Sin backend, sin base de datos, sin cuentas, sin secretos.** No hay
-  contraseñas que robar ni datos de usuarios que filtrar.
-- **El código de la persona corre en un Web Worker**, que no tiene acceso a la
-  página, las cookies ni el `localStorage`. Además, la política de seguridad de
-  los workers (`connect-src 'self'`) no les deja enviar datos a otros sitios.
-- **Política de seguridad de contenido (CSP) estricta en la página:** solo
-  scripts de este mismo sitio, nada de `eval`, nada de iframes, y no se puede
-  incrustar la página en otro sitio (`frame-ancestors 'none'`).
-- **Trusted Types:** el navegador bloquea cualquier intento de meter HTML con
-  `innerHTML`, y solo se pueden crear workers desde las dos URLs de `runner/`.
-- **Los enunciados nunca se convierten en HTML.** `md.js` crea los elementos con
-  `textContent`, así que un `<script>` en un enunciado se ve como texto.
-- **Nadie ve el código de otra persona.** No hay enlaces para compartir código,
-  así que nadie puede preparar un enlace que haga correr algo en el navegador
-  de otra persona.
-- **Pyodide se sirve desde el mismo sitio**, con versión fija y descargado del
-  registro oficial de npm (que verifica la integridad del paquete). No depende
-  de un CDN de terceros.
-- **Aislamiento entre orígenes (COOP/COEP)** para poder interrumpir Python sin
-  recargarlo, y cabeceras como `nosniff`, `no-referrer` y `Permissions-Policy`
-  que apaga cámara, micrófono y ubicación.
-- **Límites:** tiempo por intento y tamaño máximo de la salida, para que un
-  ciclo infinito o un `print` sin fin no congelen la pestaña.
+- **No backend, no database, no accounts, no secrets.** There are no
+  passwords to steal and no user data to leak.
+- **Learner code runs in a Web Worker**, which has no access to the page,
+  cookies or `localStorage`. The workers' security policy
+  (`connect-src 'self'`) also stops them from sending data to other sites.
+- **Strict Content Security Policy on the page:** only scripts from this same
+  site, no `eval`, no iframes, and the page can't be embedded elsewhere
+  (`frame-ancestors 'none'`).
+- **Trusted Types:** the browser blocks any attempt to inject HTML through
+  `innerHTML`, and workers can only be created from the two URLs in `runner/`.
+- **Statements are never turned into HTML.** `md.js` builds elements with
+  `textContent`, so a `<script>` in a statement shows up as text.
+- **Nobody sees anyone else's code.** There are no links to share code, so
+  nobody can craft a link that runs something in another person's browser.
+- **Pyodide is served from the same site**, pinned to one version and
+  downloaded from the official npm registry (which checks package integrity).
+  No third-party CDN.
+- **Cross-origin isolation (COOP/COEP)** so Python can be interrupted without
+  reloading it, plus headers such as `nosniff`, `no-referrer` and a
+  `Permissions-Policy` that turns off camera, microphone and location.
+- **Limits:** a time limit per attempt and a maximum output size, so an
+  infinite loop or an endless `print` can't freeze the tab.
 
-Qué **no** puede hacer un atacante:
+What an attacker **can't** do:
 
-- Entrar a un servidor o a una base de datos: no existen.
-- Robar cuentas o datos de usuarios: no hay.
-- Usar la página para correr código en el navegador de otra persona.
-- Inyectar scripts con un enunciado o un título.
+- Break into a server or a database: there are none.
+- Steal accounts or user data: there are none.
+- Use the site to run code in someone else's browser.
+- Inject scripts through a statement or a title.
 
-Qué **sí** podría pasar, y cómo cuidarse:
+What **could** happen, and how to guard against it:
 
-- **Que alguien tome tu cuenta de GitHub o de Cloudflare.** Es el riesgo más
-  real. Usa llaves de acceso (passkeys) o 2FA en ambas.
-- **Que se acepte un pull request malicioso.** Protege la rama `main` (pull
-  request obligatorio, revisión tuya y validación en verde) y revisa cada cambio
-  a `site/*.js`, `site/runner/` y `site/_headers` con más cuidado que un
-  ejercicio nuevo.
-- **Que alguien haga trampa con su progreso.** Puede, pero solo se engaña a sí
-  mismo: no hay ranking ni premios.
-- **Ataques de tráfico (DDoS).** Los absorbe Cloudflare; un sitio estático no
-  tiene servidor que se caiga.
+- **Someone takes over your GitHub or Cloudflare account.** This is the
+  most real risk. Use passkeys or 2FA on both.
+- **A malicious pull request gets merged.** Protect `main` (pull request
+  required, your review, validation passing) and review changes to
+  `site/*.js`, `site/runner/` and `site/_headers` more carefully than a new
+  exercise.
+- **Someone fakes their progress.** They can, but they only fool themselves:
+  there are no rankings or prizes.
+- **Traffic attacks (DDoS).** Cloudflare absorbs them; a static site has no
+  server to bring down.
 
-Si algún día se agregan rankings, cuentas o compartir código, esto cambia y
-hay que volver a revisar la seguridad.
+If rankings, accounts or code sharing are ever added, this changes and the
+security needs a new review.
 
-## Agregar más lenguajes
+## Adding more languages
 
-Cada lenguaje necesita: un worker en `site/runner/`, un arnés que reciba el
-código y el `exercise.json` y mande los mismos mensajes (`test_start`,
-`test_result`, `done`, etc.), su extensión en `app.js` y `scripts/validate.mjs`,
-y los archivos `starter.*` y `solution.*` de cada ejercicio.
+Each language needs: a worker in `site/runner/`, a harness that takes the
+code and the `exercise.json` and sends the same messages (`test_start`,
+`test_result`, `done`, etc.), its file extension in `app.js` and
+`scripts/validate.mjs`, and `starter.*` and `solution.*` files for each
+exercise.
 
-Opciones que corren en el navegador (WebAssembly), de más fácil a más difícil:
+Options that run in the browser (WebAssembly), from easiest to hardest:
 
-| Lenguaje | Cómo | Peso aprox. | Comentario |
+| Language | How | Approx. size | Notes |
 |---|---|---|---|
-| TypeScript | Transpilar a JS (sucrase o esbuild-wasm) y usar el worker de JS | 0,2–10 MB | El más fácil |
-| SQL | sql.js o SQLite oficial en WebAssembly | 1 MB | Excelente para principiantes |
-| Lua | wasmoon | 0,3 MB | Liviano |
-| Ruby | ruby.wasm | 25–40 MB | Funciona bien, pesado |
-| PHP | php-wasm | 10–20 MB | Funciona, pesado |
-| C / C++ | clang compilado a WebAssembly | 30+ MB | Lento la primera vez |
-| Java, Go, Rust, C# | Compiladores en WebAssembly (CheerpJ, TinyGo, etc.) | Muy pesados | Mejor con un runner externo |
+| TypeScript | Transpile to JS (sucrase or esbuild-wasm) and reuse the JS worker | 0.2–10 MB | The easiest |
+| SQL | sql.js or the official SQLite WebAssembly build | 1 MB | Great for beginners |
+| Lua | wasmoon | 0.3 MB | Light |
+| Ruby | ruby.wasm | 25–40 MB | Works well, heavy |
+| PHP | php-wasm | 10–20 MB | Works, heavy |
+| C / C++ | clang compiled to WebAssembly | 30+ MB | Slow the first time |
+| Java, Go, Rust, C# | Compilers in WebAssembly (CheerpJ, TinyGo, etc.) | Very heavy | Better with an external runner |
 
-**Runner externo (Judge0, Piston, etc.):** soporta cualquier lenguaje, pero
-significa tener un servidor que ejecuta código de desconocidos. Eso trae lo
-que querías evitar: aislar cada ejecución (contenedores con gVisor o
-Firecracker), límites de CPU y memoria, límites por persona (por ejemplo con
-Turnstile), costos mensuales y vigilar abusos como minería de criptomonedas.
-Recomiendo quedarse en el navegador mientras se pueda, y si un lenguaje lo
-exige, ponerlo en un dominio aparte y sin ningún secreto.
+**External runner (Judge0, Piston, etc.):** supports any language, but it
+means running a server that executes strangers' code. That brings back
+everything this design avoids: isolating every run (containers with gVisor
+or Firecracker), CPU and memory limits, per-person limits (for example with
+Turnstile), monthly costs, and watching for abuse such as crypto mining. Stay
+in the browser as long as possible; if a language requires a runner, put it
+on a separate domain with no secrets.
 
-## Publicar en Cloudflare Pages
+## Publishing on Cloudflare Pages
 
-Recomiendo un subdominio, por ejemplo `practica.tatotux.dev`: queda separado
-del sitio principal, así nada de la práctica puede tocar lo de tatotux.dev.
+A subdomain such as `practica.tatotux.dev` is recommended: it stays separate
+from the main site, so nothing in the practice area can touch tatotux.dev.
 
-1. En Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** y elige
-   `tatotux/code-dojo`.
-2. Build command: `npm run build`. Output directory: `site`. Variable de
-   entorno `NODE_VERSION` = `22`.
-3. En el proyecto: **Custom domains → Set up a custom domain** →
-   `practica.tatotux.dev`. Como el dominio ya está en Cloudflare, el registro
-   DNS se crea solo.
-4. Cada cambio en `main` se publica solo, y cada pull request tiene su propia
-   URL de vista previa para revisarlo antes.
-5. Revisa las cabeceras en producción con
+1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** and
+   pick `tatotux/code-dojo`.
+2. Build command: `npm run build`. Output directory: `site`. Environment
+   variable `NODE_VERSION` = `22`.
+3. In the project: **Custom domains → Set up a custom domain** →
+   `practica.tatotux.dev`. Since the domain is already on Cloudflare, the DNS
+   record is created automatically.
+4. Every change on `main` publishes automatically, and every pull request
+   gets its own preview URL to review first.
+5. Check the headers in production with
    `curl -sI https://practica.tatotux.dev/ | grep -i content-security`.
 
-Si prefieres una ruta como `tatotux.dev/practica`, la página usa rutas
-relativas y funciona bajo una subcarpeta, pero hay que copiar `site/` dentro
-del proyecto del sitio principal (y unir los `_headers`) o poner un Worker que
-redirija esa ruta. El subdominio es más simple y más seguro.
+If you'd rather use a path like `tatotux.dev/practica`, the page uses
+relative paths and works under a subfolder, but `site/` has to be copied into
+the main site's project (merging the `_headers`) or a Worker has to route
+that path. The subdomain is simpler and safer.
 
-## Licencia
+## License
 
-MIT. Ver `LICENSE`.
+MIT. See `LICENSE`.

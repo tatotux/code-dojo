@@ -2,7 +2,7 @@
   "version": 1,
   "exercises": [
     {
-      "id": "001-hola-mundo",
+      "id": "001-hello-world",
       "level": 1,
       "title": {
         "es": "Hola, mundo",
@@ -14,7 +14,7 @@
       ]
     },
     {
-      "id": "002-sumar",
+      "id": "002-add",
       "level": 1,
       "title": {
         "es": "Sumar dos números",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "id": "003-es-par",
+      "id": "003-is-even",
       "level": 1,
       "title": {
         "es": "¿Es par?",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "id": "004-mayor-de-tres",
+      "id": "004-largest-of-three",
       "level": 2,
       "title": {
         "es": "El mayor de tres",
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "id": "005-contar-vocales",
+      "id": "005-count-vowels",
       "level": 2,
       "title": {
         "es": "Contar vocales",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "id": "006-invertir-texto",
+      "id": "006-reverse-text",
       "level": 2,
       "title": {
         "es": "Invertir un texto",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "id": "008-palindromo",
+      "id": "008-is-palindrome",
       "level": 3,
       "title": {
         "es": "¿Es palíndromo?",

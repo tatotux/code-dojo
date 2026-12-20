@@ -1,0 +1,22 @@
+{
+  "id": "001-hello-world",
+  "level": 1,
+  "title": {
+    "es": "Hola, mundo",
+    "en": "Hello, world"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "stdout",
+  "tests": [
+    {
+      "stdout": "Hello, world",
+      "hint": {
+        "es": "Revisa la mayúscula, la coma y el espacio: Hello, world",
+        "en": "Check the capital H, the comma and the space: Hello, world"
+      }
+    }
+  ]
+}

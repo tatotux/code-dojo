@@ -1,4 +1,4 @@
-// Textos de la interfaz y explicaciones amables de errores comunes.
+// Interface text and friendly explanations of common errors.
 
 export const UI = {
   es: {
@@ -93,7 +93,7 @@ export const UI = {
   },
 };
 
-// Explicaciones de errores, por lenguaje de programación y tipo de error.
+// Error explanations, by interface language and error type.
 const ERRORS = {
   es: {
     NO_INPUT: "Aquí no se puede pedir datos con input() ni prompt(). Usa los parámetros de la función.",
@@ -132,7 +132,7 @@ const ERRORS = {
 };
 
 export function explainError(lang, error) {
-  const table = ERRORS[lang] ?? ERRORS.es;
+  const table = ERRORS[lang] ?? ERRORS.en;
   if (error.message === "NO_INPUT") return table.NO_INPUT;
   return table[error.type] ?? null;
 }

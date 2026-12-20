@@ -1,4 +1,4 @@
-// Lado de la página: crea los workers, mide el tiempo y corta lo que se pasa.
+// Page side: creates the workers, keeps time and stops runs that take too long.
 
 const JS_TIMEOUT_MS = 3000;
 const PY_TIMEOUT_MS = 5000;
@@ -8,12 +8,12 @@ const WORKERS = {
   python: new URL("runner/py-worker.mjs", document.baseURI).href,
 };
 
-// Trusted Types: la página solo puede crear workers desde estas dos URLs.
+// Trusted Types: the page can only create workers from these two URLs.
 const allowed = new Set(Object.values(WORKERS));
 const policy = globalThis.trustedTypes?.createPolicy("runner", {
   createScriptURL(url) {
     if (allowed.has(url)) return url;
-    throw new TypeError(`URL de worker no permitida: ${url}`);
+    throw new TypeError(`Worker URL not allowed: ${url}`);
   },
 });
 const scriptURL = (url) => (policy ? policy.createScriptURL(url) : url);
@@ -49,7 +49,7 @@ export function runJavaScript(code, exercise, onMessage) {
   });
 }
 
-// Python se carga una sola vez (son varios MB) y se reutiliza entre ejecuciones.
+// Python loads once (several MB) and is reused between runs.
 class PythonRunner {
   worker = null;
   interrupt = null;
@@ -58,8 +58,8 @@ class PythonRunner {
 
   start() {
     this.worker = new Worker(scriptURL(WORKERS.python), { type: "module", name: "python" });
-    // Con aislamiento entre orígenes (COOP/COEP) podemos interrumpir Python
-    // sin perder el intérprete ya cargado. Si no, terminamos el worker.
+    // With cross-origin isolation (COOP/COEP) we can interrupt Python without
+    // losing the loaded interpreter. Otherwise we terminate the worker.
     this.interrupt = globalThis.crossOriginIsolated && typeof SharedArrayBuffer === "function"
       ? new Int32Array(new SharedArrayBuffer(4))
       : null;
@@ -139,5 +139,5 @@ export const python = new PythonRunner();
 export function runCode(language, code, exercise, onMessage, onStatus) {
   if (language === "javascript") return runJavaScript(code, exercise, onMessage);
   if (language === "python") return python.run(code, exercise, onMessage, onStatus);
-  return Promise.reject(new Error(`Lenguaje no soportado: ${language}`));
+  return Promise.reject(new Error(`Unsupported language: ${language}`));
 }

@@ -1,6 +1,6 @@
-// Worker de Python: carga Pyodide (Python compilado a WebAssembly) una vez y
-// lo reutiliza. Pyodide se sirve desde este mismo sitio (vendor/pyodide/),
-// no desde un CDN, para que la política de seguridad pueda ser estricta.
+// Python worker: loads Pyodide (Python compiled to WebAssembly) once and
+// reuses it. Pyodide is served from this same site (vendor/pyodide/), not
+// from a CDN, so the security policy can stay strict.
 import { loadPyodide } from "../vendor/pyodide/pyodide.mjs";
 
 let ready = null;

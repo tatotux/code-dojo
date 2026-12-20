@@ -2,7 +2,7 @@
   "name": "code-dojo",
   "private": true,
   "type": "module",
-  "description": "Práctica de código gratis de tatotux.dev: ejercicios que corren en el navegador.",
+  "description": "Free code practice from tatotux.dev: exercises that run in the browser.",
   "license": "MIT",
   "scripts": {
     "setup": "bash scripts/fetch-pyodide.sh",

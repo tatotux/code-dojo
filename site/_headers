@@ -1,5 +1,5 @@
-# Cabeceras de seguridad para Cloudflare Pages.
-# Documentación: https://developers.cloudflare.com/pages/configuration/headers/
+# Security headers for Cloudflare Pages.
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
 
 /*
   X-Content-Type-Options: nosniff
@@ -10,14 +10,14 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), clipboard-read=()
 
-# La página: nada de scripts de otros sitios, nada de eval, sin iframes.
+# The page: no scripts from other sites, no eval, no iframes.
 /
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types runner
 /index.html
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types runner
 
-# Los workers que corren el código de la persona. Aquí sí se permite eval
-# y WebAssembly, pero sin acceso a otros sitios (connect-src 'self').
+# The workers that run each learner's code. eval and WebAssembly are
+# allowed here, but with no access to other sites (connect-src 'self').
 /runner/*
   Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'
 

@@ -1,9 +1,9 @@
-# Arnés de pruebas para Python. Corre dentro de Pyodide, en el navegador
-# de cada persona (o en Node con scripts/validate.mjs). Nunca en un servidor.
+# Python test harness. Runs inside Pyodide, in each learner's browser
+# (or in Node through scripts/validate.mjs). Never on a server.
 #
-# Recibe el código de la persona y el exercise.json, y reporta cada paso
-# llamando a `report(json_str)`. El hilo principal mide el tiempo y corta
-# el worker si el código se queda en un ciclo infinito.
+# Takes the learner's code and the exercise.json, and reports each step by
+# calling `report(json_str)`. The main thread keeps time and stops the
+# worker if the code gets stuck in an infinite loop.
 
 import builtins
 import copy
@@ -12,12 +12,12 @@ import json
 import math
 import traceback
 
-CODE_NAME = "<tu-codigo>"
-MAX_OUTPUT = 10_000  # caracteres de salida que guardamos por prueba
+CODE_NAME = "<your-code>"
+MAX_OUTPUT = 10_000  # output characters kept per test
 
 
 class _CappedOutput(io.StringIO):
-    """Guarda la salida de print() sin dejar que crezca sin límite."""
+    """Keeps print() output without letting it grow without limit."""
 
     truncated = False
 
@@ -57,7 +57,7 @@ def _error_info(exc):
 
 
 def _normalize(value):
-    """Convierte tuplas en listas para comparar con lo que viene del JSON."""
+    """Turns tuples into lists to compare with values from JSON."""
     if isinstance(value, tuple):
         return [_normalize(v) for v in value]
     if isinstance(value, list):
@@ -109,7 +109,7 @@ def run(code, exercise_json, report):
     try:
         _run(code, exercise_json, send)
     except KeyboardInterrupt:
-        # El hilo principal pidió parar (se acabó el tiempo).
+        # The main thread asked us to stop (time ran out).
         send(kind="interrupted")
 
 
@@ -122,7 +122,7 @@ def _run(code, exercise_json, send):
 
     try:
         compiled = compile(code, CODE_NAME, "exec")
-    except SyntaxError as exc:  # incluye IndentationError
+    except SyntaxError as exc:  # includes IndentationError
         send(kind="compile_error", error=_error_info(exc))
         send(kind="done", passed=0, total=len(tests))
         return
@@ -138,7 +138,7 @@ def _run(code, exercise_json, send):
                 _exec_user_code(compiled, out)
             except KeyboardInterrupt:
                 raise
-            except BaseException as exc:  # noqa: BLE001 - reportamos todo
+            except BaseException as exc:  # noqa: BLE001 - report everything
                 error = _error_info(exc)
             got = _clean_output(out.getvalue())
             want = _clean_output(test["stdout"])
@@ -153,7 +153,7 @@ def _run(code, exercise_json, send):
         send(kind="done", passed=passed, total=len(tests))
         return
 
-    # Ejercicios con función: primero corremos el archivo una vez.
+    # Function exercises: run the file once first.
     module_out = _CappedOutput()
     try:
         namespace = _exec_user_code(compiled, module_out)

@@ -1,4 +1,4 @@
 def fizzbuzz(n):
-    resultado = []
-    # Tu código aquí
-    return resultado
+    result = []
+    # Your code here
+    return result

@@ -1,0 +1,47 @@
+{
+  "id": "003-is-even",
+  "level": 1,
+  "title": {
+    "es": "¿Es par?",
+    "en": "Is it even?"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "isEven",
+    "python": "is_even"
+  },
+  "tests": [
+    {
+      "args": [
+        4
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": true,
+      "hint": {
+        "es": "El cero también es par.",
+        "en": "Zero is even too."
+      }
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": true
+    }
+  ]
+}

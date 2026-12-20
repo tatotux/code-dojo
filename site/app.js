@@ -1,13 +1,13 @@
-// Práctica de código · tatotux.dev
-// Página estática: sin cuentas, sin base de datos y sin servidor que ejecute
-// código. Los ejercicios son archivos del repositorio público y el progreso
-// queda en localStorage de cada navegador.
+// Code practice · tatotux.dev
+// Static site: no accounts, no database and no server that runs code.
+// Exercises are files in the public repository and progress stays in
+// each browser's localStorage.
 
 import { UI, explainError } from "./i18n.js";
 import { renderMarkdown } from "./md.js";
 import { runCode, python } from "./runner.js";
 
-const STORAGE_KEY = "tatotux-practica-v1";
+const STORAGE_KEY = "tatotux-practice-v1";
 const ID_PATTERN = /^\d{3}-[a-z0-9-]+$/;
 const LANGS = {
   javascript: { label: "JavaScript", ext: "js", indent: "  " },
@@ -19,15 +19,16 @@ const state = loadState();
 let index = null;
 const cache = new Map();
 
-// ---------- almacenamiento local ----------
+// ---------- local storage ----------
 
 function loadState() {
-  const fallback = { ui: navigator.language?.startsWith("en") ? "en" : "es", prog: "python", ex: {} };
+  // English by default; Spanish when the browser is set to Spanish.
+  const fallback = { ui: navigator.language?.startsWith("es") ? "es" : "en", prog: "python", ex: {} };
   try {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (!data || typeof data !== "object") return fallback;
     return {
-      ui: data.ui === "en" ? "en" : "es",
+      ui: data.ui === "es" ? "es" : "en",
       prog: LANGS[data.prog] ? data.prog : "python",
       ex: data.ex && typeof data.ex === "object" && !Array.isArray(data.ex) ? data.ex : {},
     };
@@ -40,7 +41,7 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Modo privado o almacenamiento lleno: la práctica sigue funcionando sin guardar.
+    // Private mode or storage full: practice keeps working without saving.
   }
 }
 
@@ -52,7 +53,7 @@ function record(id, lang) {
 const isSolved = (id, lang) => state.ex[id]?.[lang]?.solved === true;
 const t = () => UI[state.ui];
 
-// ---------- utilidades del DOM (sin innerHTML) ----------
+// ---------- DOM helpers (no innerHTML) ----------
 
 function h(tag, props = {}, ...children) {
   const el = document.createElement(tag);
@@ -86,15 +87,15 @@ async function loadIndex() {
 }
 
 function title(entry) {
-  return entry.title?.[state.ui] ?? entry.title?.es ?? entry.id;
+  return entry.title?.[state.ui] ?? entry.title?.en ?? entry.id;
 }
 
-// ---------- encabezado ----------
+// ---------- header ----------
 
 function header() {
-  const uiSelect = h("select", { "aria-label": "Idioma / Language", onchange: (e) => { state.ui = e.target.value; saveState(); route(); } },
-    h("option", { value: "es", selected: state.ui === "es" }, "Español"),
-    h("option", { value: "en", selected: state.ui === "en" }, "English"));
+  const uiSelect = h("select", { "aria-label": "Language / Idioma", onchange: (e) => { state.ui = e.target.value; saveState(); route(); } },
+    h("option", { value: "en", selected: state.ui === "en" }, "English"),
+    h("option", { value: "es", selected: state.ui === "es" }, "Español"));
   document.documentElement.lang = state.ui;
   document.title = `${t().title} · tatotux.dev`;
   return h("header", { class: "top" },
@@ -112,7 +113,7 @@ function languagePicker(languages, onPick) {
     }, LANGS[lang]?.label ?? lang)));
 }
 
-// ---------- lista de ejercicios ----------
+// ---------- exercise list ----------
 
 let levelFilter = 0;
 
@@ -163,7 +164,7 @@ function footer() {
     }, t().clear_progress));
 }
 
-// ---------- un ejercicio ----------
+// ---------- one exercise ----------
 
 async function renderExercise(id) {
   const { exercises } = await loadIndex();
@@ -174,7 +175,7 @@ async function renderExercise(id) {
   if (!exercise.languages.includes(state.prog)) state.prog = exercise.languages[0];
   const lang = state.prog;
   const [statement, starter] = await Promise.all([
-    fetchText(`${base}README.${state.ui}.md`).catch(() => fetchText(`${base}README.es.md`)),
+    fetchText(`${base}README.${state.ui}.md`).catch(() => fetchText(`${base}README.en.md`)),
     fetchText(`${base}starter.${LANGS[lang].ext}`),
   ]);
 
@@ -257,8 +258,8 @@ function scheduleSave() {
   saveTimer = setTimeout(saveState, 400);
 }
 
-// Editor sencillo: Tab inserta espacios y Enter mantiene la sangría.
-// Esc deja salir del editor con Tab, para quien navega con teclado.
+// Simple editor: Tab inserts spaces and Enter keeps the indentation.
+// Esc lets keyboard users leave the editor with Tab.
 function setupEditor(editor, lang, onChange) {
   const indent = LANGS[lang].indent;
   let escaped = false;
@@ -288,7 +289,7 @@ function setupEditor(editor, lang, onChange) {
   editor.addEventListener("input", onChange);
 }
 
-// ---------- resultados ----------
+// ---------- results ----------
 
 function resultsView(container, exercise, lang) {
   const ui = t();
@@ -349,7 +350,7 @@ function resultsView(container, exercise, lang) {
   };
 }
 
-// ---------- rutas ----------
+// ---------- routing ----------
 
 async function route() {
   const m = /^#\/ex\/([^/?]+)$/.exec(location.hash);
