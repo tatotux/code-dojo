@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "id": "001-hola-mundo",
+      "level": 1,
+      "title": {
+        "es": "Hola, mundo",
+        "en": "Hello, world"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "002-sumar",
+      "level": 1,
+      "title": {
+        "es": "Sumar dos números",
+        "en": "Add two numbers"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "003-es-par",
+      "level": 1,
+      "title": {
+        "es": "¿Es par?",
+        "en": "Is it even?"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "004-mayor-de-tres",
+      "level": 2,
+      "title": {
+        "es": "El mayor de tres",
+        "en": "Largest of three"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "005-contar-vocales",
+      "level": 2,
+      "title": {
+        "es": "Contar vocales",
+        "en": "Count vowels"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "006-invertir-texto",
+      "level": 2,
+      "title": {
+        "es": "Invertir un texto",
+        "en": "Reverse a text"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "007-fizzbuzz",
+      "level": 3,
+      "title": {
+        "es": "FizzBuzz",
+        "en": "FizzBuzz"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "008-palindromo",
+      "level": 3,
+      "title": {
+        "es": "¿Es palíndromo?",
+        "en": "Is it a palindrome?"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    }
+  ]
+}

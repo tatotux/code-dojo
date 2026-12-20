@@ -1,0 +1,16 @@
+{
+  "name": "code-dojo",
+  "private": true,
+  "type": "module",
+  "description": "Práctica de código gratis de tatotux.dev: ejercicios que corren en el navegador.",
+  "license": "MIT",
+  "scripts": {
+    "setup": "bash scripts/fetch-pyodide.sh",
+    "dev": "node scripts/dev-server.mjs",
+    "index": "node scripts/build-index.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/selftest.mjs",
+    "build": "bash scripts/fetch-pyodide.sh && node scripts/build-index.mjs --check"
+  },
+  "engines": { "node": ">=20" }
+}

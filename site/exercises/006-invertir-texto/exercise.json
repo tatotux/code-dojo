@@ -1,0 +1,43 @@
+{
+  "id": "006-invertir-texto",
+  "level": 2,
+  "title": {
+    "es": "Invertir un texto",
+    "en": "Reverse a text"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "invertirTexto",
+    "python": "invertir_texto"
+  },
+  "tests": [
+    {
+      "args": [
+        "hola"
+      ],
+      "expected": "aloh"
+    },
+    {
+      "args": [
+        "Costa Rica"
+      ],
+      "expected": "aciR atsoC"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": "a"
+    }
+  ]
+}
