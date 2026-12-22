@@ -1,0 +1,91 @@
+{
+  "id": "018-multiplication-table",
+  "level": 2,
+  "title": {
+    "es": "Tabla de multiplicar",
+    "en": "Multiplication table"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "multiplicationTable",
+    "python": "multiplication_table"
+  },
+  "tests": [
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": [
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        49,
+        56,
+        63,
+        70
+      ],
+      "hint": {
+        "es": "Tienen que ser 10 números: del n × 1 al n × 10.",
+        "en": "There must be 10 numbers: from n × 1 to n × 10."
+      }
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

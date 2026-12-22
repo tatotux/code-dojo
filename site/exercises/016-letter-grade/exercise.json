@@ -1,0 +1,65 @@
+{
+  "id": "016-letter-grade",
+  "level": 2,
+  "title": {
+    "es": "Nota con letra",
+    "en": "Letter grade"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "letterGrade",
+    "python": "letter_grade"
+  },
+  "tests": [
+    {
+      "args": [
+        95
+      ],
+      "expected": "A"
+    },
+    {
+      "args": [
+        85
+      ],
+      "expected": "B"
+    },
+    {
+      "args": [
+        72
+      ],
+      "expected": "C"
+    },
+    {
+      "args": [
+        60
+      ],
+      "expected": "D",
+      "hint": {
+        "es": "Un 60 justo ya es D. ¿Usaste > en vez de >=?",
+        "en": "Exactly 60 is already a D. Did you use > instead of >=?"
+      }
+    },
+    {
+      "args": [
+        59
+      ],
+      "expected": "F"
+    },
+    {
+      "args": [
+        90
+      ],
+      "expected": "A"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": "F"
+    }
+  ]
+}

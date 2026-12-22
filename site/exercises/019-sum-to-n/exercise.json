@@ -1,0 +1,53 @@
+{
+  "id": "019-sum-to-n",
+  "level": 2,
+  "title": {
+    "es": "Sumar del 1 al n",
+    "en": "Sum from 1 to n"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "sumToN",
+    "python": "sum_to_n"
+  },
+  "tests": [
+    {
+      "args": [
+        4
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 55,
+      "hint": {
+        "es": "¿Te faltó sumar el último número? Revisa que el ciclo incluya a n.",
+        "en": "Did you miss the last number? Make sure the loop includes n."
+      }
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": 5050
+    }
+  ]
+}

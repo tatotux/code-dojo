@@ -1,0 +1,67 @@
+{
+  "id": "020-average",
+  "level": 2,
+  "title": {
+    "es": "Promedio",
+    "en": "Average"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "average",
+    "python": "average"
+  },
+  "tests": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": 1.5
+    },
+    {
+      "args": [
+        [
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "hint": {
+        "es": "Con una lista vacía devuelve 0 antes de dividir.",
+        "en": "With an empty list, return 0 before dividing."
+      }
+    },
+    {
+      "args": [
+        [
+          70,
+          85,
+          90,
+          75
+        ]
+      ],
+      "expected": 80
+    }
+  ]
+}

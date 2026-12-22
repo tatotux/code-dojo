@@ -1,0 +1,61 @@
+{
+  "id": "024-word-count",
+  "level": 3,
+  "title": {
+    "es": "Contar cada palabra",
+    "en": "Count each word"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "wordCount",
+    "python": "word_count"
+  },
+  "tests": [
+    {
+      "args": [
+        "the cat and the dog"
+      ],
+      "expected": {
+        "the": 2,
+        "cat": 1,
+        "and": 1,
+        "dog": 1
+      }
+    },
+    {
+      "args": [
+        "hola"
+      ],
+      "expected": {
+        "hola": 1
+      }
+    },
+    {
+      "args": [
+        "Sol sol SOL luna"
+      ],
+      "expected": {
+        "sol": 3,
+        "luna": 1
+      },
+      "hint": {
+        "es": "Pasa el texto a minúscula antes de contar.",
+        "en": "Make the text lowercase before counting."
+      }
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": {},
+      "hint": {
+        "es": "Un texto vacío no tiene palabras: devuelve {}.",
+        "en": "An empty text has no words: return {}."
+      }
+    }
+  ]
+}

@@ -96,6 +96,246 @@
         "javascript",
         "python"
       ]
+    },
+    {
+      "id": "009-count-to-ten",
+      "level": 1,
+      "title": {
+        "es": "Contar hasta diez",
+        "en": "Count to ten"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "010-greet",
+      "level": 1,
+      "title": {
+        "es": "Saludar por nombre",
+        "en": "Greet by name"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "011-square",
+      "level": 1,
+      "title": {
+        "es": "El cuadrado de un número",
+        "en": "Square a number"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "012-celsius-to-fahrenheit",
+      "level": 1,
+      "title": {
+        "es": "De Celsius a Fahrenheit",
+        "en": "Celsius to Fahrenheit"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "013-can-vote",
+      "level": 1,
+      "title": {
+        "es": "¿Puede votar?",
+        "en": "Can they vote?"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "014-absolute-value",
+      "level": 1,
+      "title": {
+        "es": "Valor absoluto",
+        "en": "Absolute value"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "015-sum-list",
+      "level": 2,
+      "title": {
+        "es": "Sumar una lista",
+        "en": "Sum a list"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "016-letter-grade",
+      "level": 2,
+      "title": {
+        "es": "Nota con letra",
+        "en": "Letter grade"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "017-largest-in-list",
+      "level": 2,
+      "title": {
+        "es": "El mayor de una lista",
+        "en": "Largest in a list"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "018-multiplication-table",
+      "level": 2,
+      "title": {
+        "es": "Tabla de multiplicar",
+        "en": "Multiplication table"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "019-sum-to-n",
+      "level": 2,
+      "title": {
+        "es": "Sumar del 1 al n",
+        "en": "Sum from 1 to n"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "020-average",
+      "level": 2,
+      "title": {
+        "es": "Promedio",
+        "en": "Average"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "021-only-evens",
+      "level": 2,
+      "title": {
+        "es": "Solo los pares",
+        "en": "Only the even numbers"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "022-factorial",
+      "level": 2,
+      "title": {
+        "es": "Factorial",
+        "en": "Factorial"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "023-capitalize-words",
+      "level": 3,
+      "title": {
+        "es": "Mayúscula en cada palabra",
+        "en": "Capitalize each word"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "024-word-count",
+      "level": 3,
+      "title": {
+        "es": "Contar cada palabra",
+        "en": "Count each word"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "025-remove-duplicates",
+      "level": 3,
+      "title": {
+        "es": "Quitar repetidos",
+        "en": "Remove duplicates"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "026-is-prime",
+      "level": 3,
+      "title": {
+        "es": "¿Es primo?",
+        "en": "Is it prime?"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "027-shopping-total",
+      "level": 3,
+      "title": {
+        "es": "Total de la compra",
+        "en": "Shopping total"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "id": "028-fibonacci",
+      "level": 3,
+      "title": {
+        "es": "Fibonacci",
+        "en": "Fibonacci"
+      },
+      "languages": [
+        "javascript",
+        "python"
+      ]
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "id": "009-count-to-ten",
+  "level": 1,
+  "title": {
+    "es": "Contar hasta diez",
+    "en": "Count to ten"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "stdout",
+  "tests": [
+    {
+      "stdout": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+      "hint": {
+        "es": "Tienen que salir del 1 al 10, cada número en su propia línea. Si te falta el 10, revisa dónde se detiene tu ciclo.",
+        "en": "You need 1 to 10, each number on its own line. If 10 is missing, check where your loop stops."
+      }
+    }
+  ]
+}

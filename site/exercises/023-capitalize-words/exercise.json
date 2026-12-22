@@ -1,0 +1,57 @@
+{
+  "id": "023-capitalize-words",
+  "level": 3,
+  "title": {
+    "es": "Mayúscula en cada palabra",
+    "en": "Capitalize each word"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "capitalizeWords",
+    "python": "capitalize_words"
+  },
+  "tests": [
+    {
+      "args": [
+        "hello world"
+      ],
+      "expected": "Hello World"
+    },
+    {
+      "args": [
+        "cOsTa rICA"
+      ],
+      "expected": "Costa Rica",
+      "hint": {
+        "es": "El resto de cada palabra va en minúscula.",
+        "en": "The rest of each word goes in lowercase."
+      }
+    },
+    {
+      "args": [
+        "python"
+      ],
+      "expected": "Python"
+    },
+    {
+      "args": [
+        "el árbol de mango"
+      ],
+      "expected": "El Árbol De Mango"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": "",
+      "hint": {
+        "es": "Un texto vacío no tiene primera letra: devuelve \"\".",
+        "en": "An empty text has no first letter: return \"\"."
+      }
+    }
+  ]
+}

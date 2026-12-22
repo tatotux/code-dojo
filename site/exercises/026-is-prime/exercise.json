@@ -1,0 +1,69 @@
+{
+  "id": "026-is-prime",
+  "level": 3,
+  "title": {
+    "es": "¿Es primo?",
+    "en": "Is it prime?"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "isPrime",
+    "python": "is_prime"
+  },
+  "tests": [
+    {
+      "args": [
+        7
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        4
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": true,
+      "hint": {
+        "es": "El 2 es primo: es el único primo par.",
+        "en": "2 is prime: it is the only even prime."
+      }
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": false,
+      "hint": {
+        "es": "El 1 no es primo. Los números menores que 2 nunca lo son.",
+        "en": "1 is not prime. Numbers below 2 never are."
+      }
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        97
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": false
+    }
+  ]
+}

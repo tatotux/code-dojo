@@ -1,0 +1,75 @@
+{
+  "id": "028-fibonacci",
+  "level": 3,
+  "title": {
+    "es": "Fibonacci",
+    "en": "Fibonacci"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "fibonacci",
+    "python": "fibonacci"
+  },
+  "tests": [
+    {
+      "args": [
+        5
+      ],
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "hint": {
+        "es": "Los dos primeros son 0 y 1.",
+        "en": "The first two are 0 and 1."
+      }
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34
+      ]
+    }
+  ]
+}

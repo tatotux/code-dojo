@@ -1,0 +1,41 @@
+{
+  "id": "010-greet",
+  "level": 1,
+  "title": {
+    "es": "Saludar por nombre",
+    "en": "Greet by name"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "greet",
+    "python": "greet"
+  },
+  "tests": [
+    {
+      "args": [
+        "Ana"
+      ],
+      "expected": "Hello, Ana!"
+    },
+    {
+      "args": [
+        "Luis"
+      ],
+      "expected": "Hello, Luis!"
+    },
+    {
+      "args": [
+        "María José"
+      ],
+      "expected": "Hello, María José!",
+      "hint": {
+        "es": "Usa el nombre tal como llega, sin cambiarlo.",
+        "en": "Use the name exactly as it comes in."
+      }
+    }
+  ]
+}

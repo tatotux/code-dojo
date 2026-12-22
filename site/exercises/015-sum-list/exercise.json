@@ -1,0 +1,66 @@
+{
+  "id": "015-sum-list",
+  "level": 2,
+  "title": {
+    "es": "Sumar una lista",
+    "en": "Sum a list"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "sumList",
+    "python": "sum_list"
+  },
+  "tests": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        [
+          10,
+          -4
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "hint": {
+        "es": "Si la lista está vacía, el total es 0. Empieza tu acumulador en 0.",
+        "en": "If the list is empty, the total is 0. Start your accumulator at 0."
+      }
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        [
+          2.5,
+          2.5,
+          1
+        ]
+      ],
+      "expected": 6
+    }
+  ]
+}

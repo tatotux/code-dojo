@@ -1,0 +1,73 @@
+{
+  "id": "017-largest-in-list",
+  "level": 2,
+  "title": {
+    "es": "El mayor de una lista",
+    "en": "Largest in a list"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "largestInList",
+    "python": "largest_in_list"
+  },
+  "tests": [
+    {
+      "args": [
+        [
+          3,
+          9,
+          2
+        ]
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        [
+          -5,
+          -2,
+          -8
+        ]
+      ],
+      "expected": -2,
+      "hint": {
+        "es": "Todos son negativos. Empieza con el primer elemento de la lista, no con 0.",
+        "en": "They are all negative. Start with the first item in the list, not with 0."
+      }
+    },
+    {
+      "args": [
+        [
+          4,
+          4,
+          1
+        ]
+      ],
+      "expected": 4
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "025-remove-duplicates",
+  "level": 3,
+  "title": {
+    "es": "Quitar repetidos",
+    "en": "Remove duplicates"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "removeDuplicates",
+    "python": "remove_duplicates"
+  },
+  "tests": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          3,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "a"
+        ]
+      ],
+      "expected": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          4,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        5,
+        4,
+        3
+      ],
+      "hint": {
+        "es": "Respeta el orden en que aparece cada elemento por primera vez.",
+        "en": "Keep the order in which each item first appears."
+      }
+    },
+    {
+      "args": [
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "expected": [
+        7
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ]
+}

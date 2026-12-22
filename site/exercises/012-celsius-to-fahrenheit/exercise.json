@@ -1,0 +1,47 @@
+{
+  "id": "012-celsius-to-fahrenheit",
+  "level": 1,
+  "title": {
+    "es": "De Celsius a Fahrenheit",
+    "en": "Celsius to Fahrenheit"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "celsiusToFahrenheit",
+    "python": "celsius_to_fahrenheit"
+  },
+  "tests": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 32
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": 212
+    },
+    {
+      "args": [
+        37
+      ],
+      "expected": 98.6,
+      "hint": {
+        "es": "Revisa la fórmula: celsius * 9 / 5 + 32.",
+        "en": "Check the formula: celsius * 9 / 5 + 32."
+      }
+    },
+    {
+      "args": [
+        -40
+      ],
+      "expected": -40
+    }
+  ]
+}

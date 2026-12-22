@@ -1,0 +1,75 @@
+{
+  "id": "027-shopping-total",
+  "level": 3,
+  "title": {
+    "es": "Total de la compra",
+    "en": "Shopping total"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "shoppingTotal",
+    "python": "shopping_total"
+  },
+  "tests": [
+    {
+      "args": [
+        [
+          {
+            "name": "rice",
+            "price": 1200,
+            "quantity": 2
+          },
+          {
+            "name": "beans",
+            "price": 900,
+            "quantity": 3
+          }
+        ]
+      ],
+      "expected": 5100
+    },
+    {
+      "args": [
+        [
+          {
+            "name": "coffee",
+            "price": 3500,
+            "quantity": 1
+          }
+        ]
+      ],
+      "expected": 3500
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          {
+            "name": "eggs",
+            "price": 150,
+            "quantity": 12
+          },
+          {
+            "name": "milk",
+            "price": 1000,
+            "quantity": 0
+          }
+        ]
+      ],
+      "expected": 1800,
+      "hint": {
+        "es": "Multiplica el precio por la cantidad de cada producto. Si la cantidad es 0, ese producto no suma nada.",
+        "en": "Multiply each item's price by its quantity. If the quantity is 0, that item adds nothing."
+      }
+    }
+  ]
+}

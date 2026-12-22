@@ -1,0 +1,53 @@
+{
+  "id": "013-can-vote",
+  "level": 1,
+  "title": {
+    "es": "¿Puede votar?",
+    "en": "Can they vote?"
+  },
+  "languages": [
+    "javascript",
+    "python"
+  ],
+  "kind": "function",
+  "function": {
+    "javascript": "canVote",
+    "python": "can_vote"
+  },
+  "tests": [
+    {
+      "args": [
+        20
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        15
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        18
+      ],
+      "expected": true,
+      "hint": {
+        "es": "Con 18 años ya se puede votar. ¿Usaste > en vez de >=?",
+        "en": "At 18 you can already vote. Did you use > instead of >=?"
+      }
+    },
+    {
+      "args": [
+        17
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        90
+      ],
+      "expected": true
+    }
+  ]
+}
