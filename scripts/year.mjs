@@ -1,5 +1,6 @@
 // Compose two independently teachable operations. Each row contains the
 // bilingual task and matching JS/Python expressions on x (input) or y (step 2).
+import { missions } from "./missions.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 
 const numbers = [
@@ -444,4 +445,63 @@ for (let j = 0; j < 10; j++)
         JSON.stringify({ ...ex, guide, starter, statement })
       );
     }
+for (const {
+  id,
+  title,
+  level,
+  params,
+  es,
+  en,
+  js,
+  py,
+  cases,
+  hint,
+} of missions) {
+  const entry = {
+    id,
+    title,
+    level,
+    languages: langs,
+    workshop: true,
+    mission: true,
+  };
+  index.push(entry);
+  const signatures = {
+    javascript: "function solve(" + params + ") {",
+    python: "def solve(" + params + "):",
+  };
+  const starter = {
+    javascript: signatures.javascript + "\n  \n}",
+    python: signatures.python + "\n    pass",
+  };
+  const guide = {
+    javascript: [signatures.javascript, ...js.split("\n"), "}"],
+    python: [signatures.python, ...py.split("\n")],
+  };
+  const tests = cases.map(([args, expected]) => ({ args, expected }));
+  const signature = "`solve(" + params + ")`";
+  const example =
+    "\n\n`solve(" +
+    tests[0].args.map((x) => JSON.stringify(x)).join(", ") +
+    ")` → `" +
+    JSON.stringify(tests[0].expected) +
+    "`";
+  const statement = {
+    es: "# " + title.es + "\n\nEscribe " + signature + ". " + es + example,
+    en: "# " + title.en + "\n\nWrite " + signature + ". " + en + example,
+  };
+  await writeFile(
+    root + "/" + id + ".json",
+    JSON.stringify({
+      ...entry,
+      kind: "function",
+      function: { javascript: "solve", python: "solve" },
+      guide,
+      hint,
+      starter,
+      tests,
+      statement,
+    })
+  );
+}
 await writeFile(root + "/index.json", JSON.stringify(index));

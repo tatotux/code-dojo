@@ -5,7 +5,8 @@ import { runCode } from "./validate.mjs";
 const read = async (path) =>
   JSON.parse(await readFile("site/year/" + path + ".json"));
 const index = await read("index");
-assert.equal(index.length, 360);
+assert.equal(index.filter((e) => !e.mission).length, 360);
+assert.equal(index.filter((e) => e.mission).length, 12);
 assert.equal(new Set(index.map((e) => e.id)).size, index.length);
 for (const lang of ["es", "en"])
   assert.equal(new Set(index.map((e) => e.title[lang])).size, index.length);
@@ -18,4 +19,4 @@ for (const { id } of index) {
     assert.notEqual(start.passed, ex.tests.length, id);
   }
 }
-console.log("360 workshops validated in Python and JavaScript");
+console.log("360 workshops and 12 missions validated in Python and JavaScript");

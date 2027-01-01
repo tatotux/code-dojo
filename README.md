@@ -59,7 +59,7 @@ Each exercise is a folder `site/exercises/NNN-name/`:
 | `exercise.json` | Level, titles, function name per language, and the tests |
 | `README.en.md`, `README.es.md` | The statement in English and Spanish |
 | `starter.js`, `starter.py` | The code the learner starts from |
-| `solutions/NNN-name/solution.js`, `.py` | The solution (outside `site/`, not published) |
+| `solutions/NNN-name/solution.js`, `.py` | The reference solution. The guided mode publishes its lines. |
 
 Example `exercise.json` for a function exercise:
 
@@ -180,7 +180,7 @@ on a separate domain with no secrets.
 
 ## Publishing on Cloudflare Pages
 
-A subdomain such as `practica.tatotux.dev` is recommended: it stays separate
+A subdomain such as `dojo.tatotux.dev` is recommended: it stays separate
 from the main site, so nothing in the practice area can touch tatotux.dev.
 
 1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** and
@@ -188,12 +188,12 @@ from the main site, so nothing in the practice area can touch tatotux.dev.
 2. Build command: `npm run build`. Output directory: `site`. Environment
    variable `NODE_VERSION` = `22`.
 3. In the project: **Custom domains → Set up a custom domain** →
-   `practica.tatotux.dev`. Since the domain is already on Cloudflare, the DNS
+   `dojo.tatotux.dev`. Since the domain is already on Cloudflare, the DNS
    record is created automatically.
 4. Every change on `main` publishes automatically, and every pull request
    gets its own preview URL to review first.
 5. Check the headers in production with
-   `curl -sI https://practica.tatotux.dev/ | grep -i content-security`.
+   `curl -sI https://dojo.tatotux.dev/ | grep -i content-security`.
 
 If you'd rather use a path like `tatotux.dev/practica`, the page uses
 relative paths and works under a subfolder, but `site/` has to be copied into
@@ -206,10 +206,24 @@ MIT. See `LICENSE`.
 
 ## Daily Dojo
 
-Run npm run year to regenerate the 360 bilingual workshops and the guided
+Run `npm run year` to regenerate the 360 bilingual workshops, 12 practical missions and the guided
 blocks for the original exercises. Setup, development, validation and Pages
 builds do this automatically. The output in site/year is disposable.
 The daily selection uses local calendar dates. Each first solve earns 10 XP
 per programming language. Basic mode assembles a reference solution, medium
 reveals lines on demand, and advanced keeps a free editor. Guided solutions
 are public practice aids. Progress is local to each device and browser.
+
+## Learning path and badges
+
+The catalog has 400 exercises. The 40-lesson path links the 28 originals
+and the 12 practical missions in seven stages. The other 360 workshops are
+available for practice. Each mission has a bilingual hint, two solutions
+and hand-authored test cases in `scripts/missions.mjs`.
+
+The weekly trio rotates on Monday at local midnight. It draws one foundation
+exercise, one workshop and one mission. Pass all three within one week in
+the same language to earn 30 bonus XP once. Replays count toward the week
+and streak. The first-solve date, existing drafts, and base XP stay intact.
+Nine badges track milestones. All progress including the dates of successful
+practice sessions stays in the same browser storage as before.
