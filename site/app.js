@@ -283,27 +283,25 @@ async function renderHome() {
       h(
         "ol",
         { class: "cards" },
-        visible
-          .slice(0, limit)
-          .map((e) =>
+        visible.slice(0, limit).map((e) =>
+          h(
+            "li",
+            {},
             h(
-              "li",
-              {},
-              h(
-                "a",
-                {
-                  href: `#/ex/${e.id}`,
-                  class: `card${isSolved(e.id, state.prog) ? " solved" : ""}`,
-                },
-                h("span", { class: "num" }, e.id.slice(0, 3)),
-                h("span", { class: "name" }, title(e)),
-                h("span", { class: "lvl" }, t().level[e.level] ?? e.level),
-                isSolved(e.id, state.prog)
-                  ? h("span", { class: "check", "aria-label": t().solved }, "✓")
-                  : null
-              )
+              "a",
+              {
+                href: `#/ex/${e.id}`,
+                class: `card${isSolved(e.id, state.prog) ? " solved" : ""}`,
+              },
+              h("span", { class: "num" }, e.id.slice(0, 3)),
+              h("span", { class: "name" }, title(e)),
+              h("span", { class: "lvl" }, t().level[e.level] ?? e.level),
+              isSolved(e.id, state.prog)
+                ? h("span", { class: "check", "aria-label": t().solved }, "✓")
+                : null
             )
           )
+        )
       ),
       limit < visible.length
         ? h(
@@ -416,11 +414,18 @@ async function renderExercise(id) {
   );
   const help = h("div", { class: "guide" });
   const steps = guide.filter((line) => line.trim());
-  let step = 0;
+  let step =
+    mode === 0 &&
+    Number.isInteger(saved.step) &&
+    saved.step > 0 &&
+    saved.step <= steps.length
+      ? saved.step
+      : 0;
   function blocks() {
     runButton.disabled = step < steps.length;
     editor.readOnly = true;
     editor.value = steps.slice(0, step).join("\n");
+    editor.scrollTop = editor.scrollHeight;
     editor.placeholder = tr(
       "Tu código aparecerá aquí",
       "Your code appears here"
@@ -468,6 +473,8 @@ async function renderExercise(id) {
                   return;
                 }
                 step++;
+                saved.step = step;
+                saveState();
                 blocks();
               },
             },
@@ -500,10 +507,7 @@ async function renderExercise(id) {
   if (mode === 0) blocks();
   const run = async () => {
     if (runButton.disabled) return;
-    if (mode === 0 && step < steps.length) {
-      help.querySelector("button:not(:disabled)")?.focus();
-      return;
-    }
+
     runButton.disabled = true;
     runButton.textContent = t().running;
     results.replaceChildren();
@@ -516,6 +520,7 @@ async function renderExercise(id) {
         view(msg);
         if (msg.kind === "done" && msg.total > 0 && msg.passed === msg.total) {
           const first = !isSolved(id, lang);
+          if (mode === 0) delete saved.step;
           record(id, lang).solved = true;
           if (first) record(id, lang).solvedAt = new Date().toISOString();
           saveState();
@@ -555,6 +560,8 @@ async function renderExercise(id) {
       onclick: () => {
         if (mode === 0) {
           step = 0;
+          delete saved.step;
+          saveState();
           blocks();
           results.replaceChildren();
           return;
