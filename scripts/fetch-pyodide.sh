@@ -1,26 +1,14 @@
 #!/usr/bin/env bash
-# Downloads Pyodide from the official npm registry and copies only the files
-# the site needs into site/vendor/pyodide/. Run it before publishing
-# (it is also part of the Cloudflare Pages build command).
+# Copy browser assets only from the integrity-checked npm installation.
 set -euo pipefail
-
-PYODIDE_VERSION="314.0.8"
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$ROOT/site/vendor/pyodide"
-
-if [[ -f "$DEST/VERSION" && "$(cat "$DEST/VERSION")" == "$PYODIDE_VERSION" ]]; then
-  echo "Pyodide $PYODIDE_VERSION is already in $DEST"
-  exit 0
-fi
-
-TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
-( cd "$TMP" && npm pack --silent "pyodide@$PYODIDE_VERSION" >/dev/null && tar -xzf "pyodide-$PYODIDE_VERSION.tgz" )
-
-rm -rf "$DEST"
-mkdir -p "$DEST"
+cd "$(dirname "$0")/.."
+src=node_modules/pyodide
+dest=site/vendor/pyodide
+version=$(node -p 'require("./node_modules/pyodide/package.json").version')
+[[ "$version" == "$(node -p 'require("./package-lock.json").packages["node_modules/pyodide"].version')" ]] || exit 1
+mkdir -p "$dest"
 for f in pyodide.mjs pyodide.asm.mjs pyodide.asm.wasm python_stdlib.zip pyodide-lock.json; do
-  cp "$TMP/package/$f" "$DEST/$f"
+  cp "$src/$f" "$dest/$f"
 done
-echo "$PYODIDE_VERSION" > "$DEST/VERSION"
-echo "Pyodide $PYODIDE_VERSION copied to $DEST"
+echo "$version" > "$dest/VERSION"
+echo "Pyodide $version copied from the locked package"

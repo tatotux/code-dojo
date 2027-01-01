@@ -25,10 +25,11 @@ and anyone can switch in the top bar.
 
 ## Run it locally
 
-You need Node 20 or newer.
+Use the Node version in .node-version.
 
 ```bash
-npm run setup      # downloads Pyodide from npm into site/vendor/pyodide (once)
+npm ci --ignore-scripts
+npm run setup      # copies the locked Pyodide files into site/vendor/pyodide
 npm run dev        # http://localhost:8788 with the same headers as production
 npm run validate   # checks every exercise and runs the reference solutions
 npm test           # tests the harnesses with typical beginner mistakes
@@ -109,8 +110,7 @@ What is in place:
 - **Learner code runs in a Web Worker**, which has no access to the page,
   cookies or `localStorage`. The workers' security policy
   (`connect-src 'self'`) also stops them from sending data to other sites.
-- **Strict Content Security Policy on the page:** only scripts from this same
-  site, no `eval`, no iframes, and the page can't be embedded elsewhere
+- **Strict Content Security Policy on the page:** only local scripts and the versioned Cloudflare Web Analytics beacon, no `eval`, no iframes, and the page can't be embedded elsewhere
   (`frame-ancestors 'none'`).
 - **Trusted Types:** the browser blocks any attempt to inject HTML through
   `innerHTML`, and workers can only be created from the two URLs in `runner/`.
@@ -185,8 +185,7 @@ from the main site, so nothing in the practice area can touch tatotux.dev.
 
 1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** and
    pick `tatotux/code-dojo`.
-2. Build command: `npm run build`. Output directory: `site`. Environment
-   variable `NODE_VERSION` = `22`.
+2. Build command: `npm run build`. Output directory: `site`. Use the checked-in .node-version without a NODE_VERSION override.
 3. In the project: **Custom domains → Set up a custom domain** →
    `dojo.tatotux.dev`. Since the domain is already on Cloudflare, the DNS
    record is created automatically.
