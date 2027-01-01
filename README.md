@@ -203,3 +203,13 @@ that path. The subdomain is simpler and safer.
 ## License
 
 MIT. See `LICENSE`.
+
+## Daily Dojo
+
+Run npm run year to regenerate the 360 bilingual workshops and the guided
+blocks for the original exercises. Setup, development, validation and Pages
+builds do this automatically. The output in site/year is disposable.
+The daily selection uses local calendar dates. Each first solve earns 10 XP
+per programming language. Basic mode assembles a reference solution, medium
+reveals lines on demand, and advanced keeps a free editor. Guided solutions
+are public practice aids. Progress is local to each device and browser.

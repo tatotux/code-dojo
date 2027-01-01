@@ -2,7 +2,7 @@
 
 export const UI = {
   es: {
-    title: "Práctica de código",
+    title: "Code Dojo",
     tagline: "Ejercicios gratis para aprender a programar desde cero. Tu código corre solo en tu navegador.",
     all_levels: "Todos los niveles",
     level: { 1: "Primeros pasos", 2: "Básico", 3: "Intermedio", 4: "Avanzado", 5: "Experto" },
@@ -47,7 +47,7 @@ export const UI = {
     },
   },
   en: {
-    title: "Code practice",
+    title: "Code Dojo",
     tagline: "Free exercises to learn programming from scratch. Your code runs only in your browser.",
     all_levels: "All levels",
     level: { 1: "First steps", 2: "Basic", 3: "Intermediate", 4: "Advanced", 5: "Expert" },
