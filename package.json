@@ -9,7 +9,7 @@
     "dev": "npm run year && node scripts/dev-server.mjs",
     "index": "node scripts/build-index.mjs",
     "validate": "npm run year && node scripts/validate.mjs && node scripts/check-year.mjs",
-    "test": "node scripts/selftest.mjs",
+    "test": "node --test scripts/progress.test.mjs && node scripts/selftest.mjs",
     "build": "npm run year && bash scripts/fetch-pyodide.sh && node scripts/build-index.mjs --check",
     "year": "node scripts/year.mjs"
   },

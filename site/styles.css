@@ -109,3 +109,83 @@ button,.card,select {min-height:44px;border-radius:12px}
   .test dl {grid-template-columns:1fr}
   .segmented {max-width:100%}
 }
+
+/* Learning hub */
+.home {max-width:1120px}
+.hub,.hub nav,.week-card,.medal,.stage summary {display:flex;align-items:center;gap:1rem}
+.hub {justify-content:space-between;flex-wrap:wrap;margin-bottom:1rem}
+.hub nav {gap:.3rem}
+.hub nav a {text-decoration:none;color:var(--muted);font-weight:600;padding:.64rem .85rem;border-radius:12px}
+.hub nav a[aria-current=page],.missions-toggle[aria-pressed=true] {background:var(--accent);color:var(--accent-fg)}
+.highlights {display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,28%);gap:1rem}
+.daily {background:#113f40 url(peaks.svg) right bottom/auto 100% no-repeat}
+.daily:after {content:"";inset:0;background:linear-gradient(90deg,#113f40 0%,#113f40eb 51%,#113f4000 94%)}
+.daily h1 {max-width:73%;font-size:clamp(1.25rem,3vw,2rem)}
+.daily .actions a:not(.play) {color:#fff;text-underline-offset:4px}
+.daily .stats {font-variant-numeric:tabular-nums}
+.daily progress {margin-top:1.65rem}
+.week-card {flex-direction:column;align-items:flex-start;justify-content:center;border-radius:22px;background:#ffe5c6;color:#5d2b11;text-decoration:none;padding:1.5rem;gap:.8rem}
+.week-icon {background:#993e21;color:#ffe5c6;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:16px;font-size:1.65rem}
+.week-card strong {font-size:1.3rem}
+.week-card small,.medal small,.stage small {display:block;line-height:1.4;margin:.2rem 0}
+.week-card b,.stage b {white-space:nowrap}
+.controls {align-items:center;justify-content:space-between;gap:.4rem}
+.controls > * {font-size:.92rem;padding:.35rem .6rem;max-width:100%}
+.home h2 {letter-spacing:-.03em}
+.home section:not(.daily) h1 {margin:.6em 0 .15em;letter-spacing:-.035em;font-size:clamp(1.75rem,4vw,2.6rem)}
+.home section:not(.daily)>p {margin-top:.35em;color:var(--muted)}
+.medals {display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.medal,.stage {border:1px solid var(--line);background:var(--card);padding:1rem;border-radius:16px}
+.medal-icon,.stage-marker {display:grid;place-items:center;width:42px;height:42px;background:var(--code);color:var(--muted);font:bold 1rem monospace;flex:none;border-radius:50%}
+.medal-icon {font-size:1.45rem;clip-path:polygon(50% 0,98% 26%,98% 74%,50% 100%,2% 74%,2% 26%);border-radius:0}
+.medal.earned .medal-icon {background:#fed276;color:#643d0f}
+.medal b,.stage b {font-size:.85rem;color:var(--accent)}
+.medal small,.stage small {color:var(--muted)}
+.stage {margin-top:.65rem;padding:0}
+.stage summary {cursor:pointer;padding:1rem;min-height:60px;gap:.75rem;list-style:none}
+.stage summary::-webkit-details-marker {display:none}
+.stage b {margin-left:auto}
+.stage summary:after {content:"+";font-size:1.4rem;color:var(--muted)}
+.stage[open] summary:after {content:"−"}
+.stage[open] .stage-marker {background:var(--accent);color:var(--accent-fg)}
+.stage .cards {margin:0;padding:.25rem 1rem 1rem;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr))}
+.award {background:#ffe5c6;color:#5d2b11;border-radius:12px;padding:.8rem 1rem;text-decoration:none;font-weight:700}
+.reward {font-size:1.1rem}
+@media(prefers-reduced-motion:no-preference){
+ .award,.reward {animation:rise .35s ease-out both}
+ @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:810px){
+ .highlights {grid-template-columns:1fr;gap:.65rem}
+ .daily {background-size:auto 92%}
+ .week-card {flex-direction:row;align-items:center;justify-content:flex-start;gap:.75rem;border-radius:16px;padding:.8rem 1rem}
+ .week-card strong {font-size:1rem}
+ .week-card small {margin:0}
+ .week-card b {margin-left:auto}
+ .week-icon {width:36px;height:36px;font-size:1.25rem;border-radius:10px}
+}
+@media(max-width:680px){
+ .hub {gap:.7rem}
+ .hub nav,.hub .segmented {width:100%;justify-content:space-between}
+ .hub nav a,.hub .segmented button {flex:1;text-align:center;font-size:.93rem;padding:.65rem .25rem}
+ .hub .segmented button {padding:.3rem}
+ .top {padding:.6rem .9rem}
+ .daily {background-size:58% auto;background-position:right -1.9rem top .35rem}
+ .daily:after {background:linear-gradient(90deg,#113f40 35%,#113f40aa 57%,transparent 80%)}
+ .daily h1 {max-width:75%;margin:.45em 0 .8em;text-shadow:0 1px 3px #133d38}
+ .badge {font-size:.7rem;letter-spacing:.04em}
+ .daily .actions {font-size:.9rem}
+ .daily .play {padding:.68rem .95rem}
+ .daily progress {margin:1rem 0 .35rem}
+ .daily .stats {font-size:.81rem;gap:.2rem}
+ .stage summary {padding:.85rem;gap:.6rem}
+ .stage .cards {padding:.15rem .75rem .75rem}
+ .stage-marker {width:30px;height:30px}
+ .stage summary strong {font-size:.95rem}
+ .week-card {padding:.8rem;gap:.6rem}
+ .controls {margin:.8rem 0}
+ .controls > * {font-size:.85rem;padding:.25rem .4rem}
+}
+.tip {padding:.65rem .85rem;background:var(--code);border-radius:10px}
+.tip summary {cursor:pointer;color:var(--accent);font-weight:600;line-height:2}
+.tip p {margin:.35rem 0}

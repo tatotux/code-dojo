@@ -3,6 +3,13 @@
 // Exercises are files in the public repository and progress stays in
 // each browser's localStorage.
 
+import {
+  localDay,
+  weekStart,
+  profile,
+  recordWin,
+  practiced,
+} from "./progress.js";
 import { UI, explainError } from "./i18n.js";
 import { renderMarkdown } from "./md.js";
 import { runCode, python } from "./runner.js";
@@ -164,34 +171,30 @@ function languagePicker(languages, onPick) {
 let levelFilter = 0,
   limit = 24;
 const tr = (es, en) => (state.ui === "es" ? es : en);
-function localDay(date) {
-  return Math.floor(
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000
-  );
-}
-function challenge(total, solved) {
+const linkTo = (entry, track = "") =>
+  "#/ex/" + entry.id + (track ? "/" + track : "");
+
+function challenge(total, stats) {
   const now = new Date(),
     today = localDay(now);
   const day = today - localDay(new Date(now.getFullYear(), 0, 1));
-  const daily = total[day % total.length];
-  const days = new Set(
-    total
-      .map((e) => state.ex[e.id]?.[state.prog]?.solvedAt)
-      .filter(Boolean)
-      .map((d) => localDay(new Date(d)))
-  );
-  let streak = 0,
-    end = days.has(today) ? today : today - 1;
-  while (days.has(end - streak)) streak++;
-  const next = total.find((e) => !isSolved(e.id, state.prog));
+  // Keep rotating across New Year so every entry gets a turn.
+  const daily =
+    total[
+      (today - localDay(new Date(2026, 0, 1)) + total.length * 100) %
+        total.length
+    ];
+  const next = stats.path
+    .flatMap((ch) => ch.items)
+    .find((e) => !isSolved(e.id, state.prog));
   return h(
     "section",
     { class: "daily" },
     h(
       "div",
       { class: "badge" },
-      tr("RETO DIARIO", "DAILY CHALLENGE") +
-        "  /  " +
+      tr("RETO DEL DÍA", "DAILY CHALLENGE") +
+        "   /   " +
         (day + 1) +
         " · " +
         LANGS[state.prog].label
@@ -202,7 +205,7 @@ function challenge(total, solved) {
       { class: "actions" },
       h(
         "a",
-        { href: "#/ex/" + daily.id, class: "play" },
+        { href: linkTo(daily), class: "play" },
         isSolved(daily.id, state.prog)
           ? tr("✓ Repetir", "✓ Replay")
           : tr("Jugar ahora →", "Play now →")
@@ -210,117 +213,324 @@ function challenge(total, solved) {
       next && next !== daily
         ? h(
             "a",
-            { href: "#/ex/" + next.id },
-            tr("Continuar · ", "Continue · ") + next.id.slice(0, 3)
+            { href: linkTo(next, "path") },
+            tr("Seguir mi ruta →", "Follow my path →")
           )
         : null
     ),
     h("progress", {
-      value: String(solved),
+      value: String(stats.solved),
       max: total.length,
-      "aria-label": t().progress(solved, total.length),
+      "aria-label": t().progress(stats.solved, total.length),
     }),
     h(
       "div",
       { class: "stats" },
-      t().progress(solved, total.length),
+      t().progress(stats.solved, total.length),
       h(
         "strong",
         {},
-        "◆ " + solved * 10 + " XP · " + tr("Racha ", "Streak ") + streak
+        "◆ " + stats.xp + " XP · " + tr("Racha ", "Streak ") + stats.streak
       )
     )
   );
 }
 
-async function renderHome() {
-  const { exercises } = await loadIndex();
-  const visible = exercises.filter(
-    (e) =>
-      e.languages.includes(state.prog) &&
-      (!levelFilter || e.level === levelFilter)
+function weeklyCard(stats) {
+  const done = stats.weekDone === stats.week.length;
+  return h(
+    "a",
+    { class: "week-card", href: "#/week" },
+    h("span", { class: "week-icon", "aria-hidden": "true" }, done ? "✓" : "✦"),
+    h(
+      "span",
+      {},
+      h("strong", {}, tr("Reto semanal", "Weekly challenge")),
+      h(
+        "small",
+        {},
+        done
+          ? tr("¡Ganaste 30 XP extra!", "You earned 30 bonus XP!")
+          : tr("Completa el trío y gana 30 XP", "Finish the trio for 30 XP")
+      )
+    ),
+    h("b", {}, stats.weekDone + "/" + stats.week.length + " →")
   );
-  const total = exercises.filter((e) => e.languages.includes(state.prog));
-  const solved = total.filter((e) => isSolved(e.id, state.prog)).length;
-  const levels = [...new Set(exercises.map((e) => e.level))].sort();
+}
 
+function entryList(items, track = "") {
+  const today = localDay(new Date());
+  return h(
+    "ol",
+    { class: "cards" },
+    items.map((e) => {
+      const saved = state.ex[e.id]?.[state.prog];
+      const done =
+        track === "week"
+          ? practiced(saved, weekStart(today), today)
+          : saved?.solved;
+      return h(
+        "li",
+        {},
+        h(
+          "a",
+          { href: linkTo(e, track), class: "card" + (done ? " solved" : "") },
+          h("span", { class: "num" }, e.id.slice(0, 3)),
+          h("span", { class: "name" }, title(e)),
+          h(
+            "span",
+            { class: "lvl" },
+            (e.mission ? tr("Misión · ", "Mission · ") : "") +
+              (t().level[e.level] ?? e.level)
+          ),
+          done
+            ? h("span", { class: "check", "aria-label": t().solved }, "✓")
+            : null
+        )
+      );
+    })
+  );
+}
+
+function pathView(stats) {
+  const first = stats.path.findIndex((ch) =>
+    ch.items.some((e) => !isSolved(e.id, state.prog))
+  );
+  return h(
+    "section",
+    { class: "path" },
+    h("h1", {}, tr("Mi ruta", "My path")),
+    h(
+      "p",
+      {},
+      tr(
+        "40 ejercicios en siete etapas. Puedes empezar por cualquiera.",
+        "40 exercises in seven stages. Start anywhere."
+      )
+    ),
+    stats.path.map(({ name, skill, items }, i) => {
+      const n = items.filter((e) => isSolved(e.id, state.prog)).length;
+      return h(
+        "details",
+        { class: "stage", open: first === i },
+        h(
+          "summary",
+          {},
+          h(
+            "span",
+            { class: "stage-marker" },
+            n === items.length ? "✓" : i + 1
+          ),
+          h(
+            "span",
+            {},
+            h("strong", {}, tr(...name)),
+            h("small", {}, tr(...skill))
+          ),
+          h("b", {}, n + "/" + items.length)
+        ),
+        entryList(items, "path")
+      );
+    })
+  );
+}
+
+function weeklyView(stats) {
+  const today = localDay(new Date()),
+    week = weekStart(today);
+  const date = (day) =>
+    new Date(day * 86400000).toLocaleDateString(state.ui, {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+  return h(
+    "section",
+    { class: "week" },
+    h("h1", {}, tr("Reto semanal", "Weekly challenge")),
+    h(
+      "strong",
+      {},
+      date(week) + " – " + date(week + 6) + " · " + stats.weekDone + "/3"
+    ),
+    h(
+      "p",
+      {},
+      stats.bonusWeeks.has(week)
+        ? tr(
+            "¡Trío completo! Ganaste 30 XP extra. Vuelve el lunes por otro reto.",
+            "Trio complete! You earned 30 bonus XP. Come back Monday for a new challenge."
+          )
+        : tr(
+            "Resuelve estos tres ejercicios antes del lunes para ganar 30 XP extra. Repite los que ya conoces. Los tres cuentan aunque los hayas hecho antes.",
+            "Solve all three before Monday for 30 bonus XP. Replay familiar ones. All three count even if you solved them before."
+          )
+    ),
+    entryList(stats.week, "week")
+  );
+}
+
+function badgeView(stats) {
+  return h(
+    "section",
+    { class: "badges" },
+    h("h1", {}, tr("Mis logros", "My badges")),
+    h(
+      "p",
+      {},
+      LANGS[state.prog].label +
+        " · " +
+        stats.xp +
+        " XP · " +
+        stats.badges.filter((b) => b.won).length +
+        "/" +
+        stats.badges.length
+    ),
+    h(
+      "div",
+      { class: "medals" },
+      stats.badges.map(({ name, detail, value, goal, won }) =>
+        h(
+          "article",
+          { class: won ? "medal earned" : "medal" },
+          h(
+            "span",
+            { class: "medal-icon", "aria-hidden": "true" },
+            won ? "★" : "☆"
+          ),
+          h(
+            "div",
+            {},
+            h("strong", {}, tr(...name)),
+            h("small", {}, tr(...detail)),
+            h("b", {}, won ? tr("Conseguido", "Earned") : value + " / " + goal)
+          )
+        )
+      )
+    )
+  );
+}
+
+let missionsOnly = false;
+function catalog(total, stats) {
+  const levels = [...new Set(total.map((e) => e.level))].sort();
+  const visible = total.filter(
+    (e) =>
+      (!missionsOnly || e.mission) && (!levelFilter || e.level === levelFilter)
+  );
+  return [
+    h(
+      "div",
+      { class: "highlights" },
+      challenge(total, stats),
+      weeklyCard(stats)
+    ),
+    h(
+      "div",
+      { class: "controls" },
+      h(
+        "button",
+        {
+          class: "missions-toggle",
+          "aria-pressed": String(missionsOnly),
+          onclick: () => {
+            missionsOnly = !missionsOnly;
+            limit = 24;
+            renderHome();
+          },
+        },
+        (missionsOnly ? "✓ " : "") + tr("Misiones", "Missions") + " · 12"
+      ),
+      h(
+        "select",
+        {
+          "aria-label": t().all_levels,
+          onchange: (e) => {
+            limit = 24;
+            levelFilter = Number(e.target.value);
+            renderHome();
+          },
+        },
+        [0, ...levels].map((lvl) =>
+          h(
+            "option",
+            { value: String(lvl), selected: levelFilter === lvl },
+            lvl ? t().level[lvl] : t().all_levels
+          )
+        )
+      )
+    ),
+    h(
+      "h2",
+      {},
+      (missionsOnly
+        ? tr("Retos prácticos", "Practical challenges")
+        : tr("Entrena a tu ritmo", "Practice at your pace")) +
+        " · " +
+        visible.length
+    ),
+    entryList(visible.slice(0, limit)),
+    limit < visible.length
+      ? h(
+          "button",
+          {
+            class: "more",
+            onclick: () => {
+              limit += 24;
+              renderHome();
+            },
+          },
+          tr("Ver más retos", "More challenges")
+        )
+      : null,
+  ];
+}
+
+async function renderHome(tab = "") {
+  const { exercises } = await loadIndex();
+  const total = exercises.filter((e) => e.languages.includes(state.prog));
+  const stats = profile(total, state.ex, state.prog);
+  const tabs = [
+    ["", tr("Jugar", "Play")],
+    ["path", tr("Ruta", "Path")],
+    ["week", tr("Semana", "Week")],
+    ["badges", tr("Logros", "Badges")],
+  ];
   app.replaceChildren(
     header(),
     h(
       "main",
       { class: "home" },
-      challenge(total, solved),
       h(
         "div",
-        { class: "controls" },
-        languagePicker(Object.keys(LANGS), () => renderHome()),
+        { class: "hub" },
         h(
-          "select",
-          {
-            "aria-label": t().all_levels,
-            onchange: (e) => {
-              limit = 24;
-              levelFilter = Number(e.target.value);
-              renderHome();
-            },
-          },
-          [0, ...levels].map((lvl) =>
-            h(
-              "option",
-              { value: String(lvl), selected: levelFilter === lvl },
-              lvl ? t().level[lvl] : t().all_levels
-            )
-          )
-        )
-      ),
-      h(
-        "h2",
-        {},
-        tr("Entrena a tu ritmo", "Practice at your pace") +
-          " · " +
-          visible.length
-      ),
-      h(
-        "ol",
-        { class: "cards" },
-        visible.slice(0, limit).map((e) =>
-          h(
-            "li",
-            {},
+          "nav",
+          { "aria-label": tr("Secciones", "Sections") },
+          tabs.map(([name, label]) =>
             h(
               "a",
               {
-                href: `#/ex/${e.id}`,
-                class: `card${isSolved(e.id, state.prog) ? " solved" : ""}`,
+                href: "#/" + name,
+                "aria-current": name === tab ? "page" : null,
               },
-              h("span", { class: "num" }, e.id.slice(0, 3)),
-              h("span", { class: "name" }, title(e)),
-              h("span", { class: "lvl" }, t().level[e.level] ?? e.level),
-              isSolved(e.id, state.prog)
-                ? h("span", { class: "check", "aria-label": t().solved }, "✓")
-                : null
+              label
             )
           )
-        )
+        ),
+        languagePicker(Object.keys(LANGS), () => renderHome(tab))
       ),
-      limit < visible.length
-        ? h(
-            "button",
-            {
-              class: "more",
-              onclick: () => {
-                limit += 24;
-                renderHome();
-              },
-            },
-            tr("Ver más retos", "More challenges")
-          )
-        : null
+      tab === "path"
+        ? pathView(stats)
+        : tab === "week"
+        ? weeklyView(stats)
+        : tab === "badges"
+        ? badgeView(stats)
+        : catalog(total, stats)
     ),
     footer()
   );
 }
-
 function footer() {
   return h(
     "footer",
@@ -345,7 +555,7 @@ function footer() {
 
 // ---------- one exercise ----------
 
-async function renderExercise(id) {
+async function renderExercise(id, track = "") {
   const { exercises } = await loadIndex();
   const entry = exercises.find((e) => e.id === id);
   if (!entry) {
@@ -405,7 +615,7 @@ async function renderExercise(id) {
           onclick: () => {
             state.mode = i;
             saveState();
-            renderExercise(id);
+            renderExercise(id, track);
           },
         },
         label
@@ -519,19 +729,55 @@ async function renderExercise(id) {
       (msg) => {
         view(msg);
         if (msg.kind === "done" && msg.total > 0 && msg.passed === msg.total) {
-          const first = !isSolved(id, lang);
+          const previous = profile(exercises, state.ex, lang);
           if (mode === 0) delete saved.step;
-          record(id, lang).solved = true;
-          if (first) record(id, lang).solvedAt = new Date().toISOString();
+          const win = recordWin(exercises, state.ex, id, lang, mode);
           saveState();
-          const next = nextExercise(exercises, id, lang);
-          if (first)
-            results.prepend(h("strong", { class: "reward" }, "◆ +10 XP"));
+          const current = profile(exercises, state.ex, lang);
+          const next = nextExercise(exercises, id, lang, track, current);
+          if (win.xp)
+            results.prepend(
+              h(
+                "strong",
+                { class: "reward" },
+                "◆ +" +
+                  win.xp +
+                  " XP" +
+                  (win.bonus
+                    ? tr(" · ¡Trío completo!", " · Trio complete!")
+                    : "")
+              )
+            );
+          const awards = current.badges.filter(
+            (b, i) => b.won && !previous.badges[i].won
+          );
+          if (awards.length)
+            results.prepend(
+              h(
+                "a",
+                { class: "award", href: "#/badges" },
+                "★ " +
+                  tr("Nuevo logro", "New badge") +
+                  " · " +
+                  awards.map((b) => tr(...b.name)).join(" · ") +
+                  " →"
+              )
+            );
+          if (track && !next)
+            results.prepend(
+              h(
+                "a",
+                { class: "next", href: "#/" + track },
+                track === "week"
+                  ? tr("✓ Semana completa", "✓ Week complete")
+                  : tr("✓ Ruta completa", "✓ Path complete")
+              )
+            );
           if (next)
             results.prepend(
               h(
                 "a",
-                { class: "next", href: `#/ex/${next.id}` },
+                { class: "next", href: linkTo(next, track) },
                 `${t().next} ${title(next)}`
               )
             );
@@ -579,7 +825,15 @@ async function renderExercise(id) {
     "article",
     { class: "statement" },
     h("p", { class: "lvl" }, t().level[exercise.level] ?? exercise.level),
-    renderMarkdown(document, statement)
+    renderMarkdown(document, statement),
+    mode !== 2 && exercise.hint?.[state.ui]
+      ? h(
+          "details",
+          { class: "tip" },
+          h("summary", {}, tr("Una pista para empezar", "A starting hint")),
+          h("p", {}, exercise.hint[state.ui])
+        )
+      : null
   );
 
   app.replaceChildren(
@@ -587,7 +841,19 @@ async function renderExercise(id) {
     h(
       "main",
       { class: "exercise" },
-      h("nav", {}, h("a", { href: "#/" }, t().back)),
+      h(
+        "nav",
+        {},
+        h(
+          "a",
+          { href: "#/" + track },
+          track === "week"
+            ? tr("← Semana", "← Week")
+            : track === "path"
+            ? tr("← Ruta", "← Path")
+            : t().back
+        )
+      ),
       h(
         "div",
         { class: "split" },
@@ -595,7 +861,7 @@ async function renderExercise(id) {
         h(
           "section",
           { class: "workspace" },
-          languagePicker(exercise.languages, () => renderExercise(id)),
+          languagePicker(exercise.languages, () => renderExercise(id, track)),
           modes,
           help,
           editor,
@@ -620,8 +886,16 @@ async function renderExercise(id) {
     });
 }
 
-function nextExercise(exercises, id, lang) {
-  const list = exercises.filter((e) => e.languages.includes(lang));
+function nextExercise(exercises, id, lang, track, stats) {
+  const day = localDay(new Date());
+  if (track === "week")
+    return stats.week.find(
+      (e) => !practiced(state.ex[e.id]?.[lang], weekStart(day), day)
+    );
+  const list =
+    track === "path"
+      ? stats.path.flatMap((ch) => ch.items)
+      : exercises.filter((e) => e.languages.includes(lang));
   const i = list.findIndex((e) => e.id === id);
   return (
     list
@@ -817,10 +1091,15 @@ function resultsView(container, exercise, lang) {
 // ---------- routing ----------
 
 async function route() {
-  const m = /^#\/ex\/([^/?]+)$/.exec(location.hash);
+  const m = /^#\/ex\/([^/?]+)(?:\/(path|week))?$/.exec(location.hash);
   try {
-    if (m && ID_PATTERN.test(m[1])) await renderExercise(m[1]);
-    else await renderHome();
+    if (m && ID_PATTERN.test(m[1])) await renderExercise(m[1], m[2]);
+    else
+      await renderHome(
+        ["#/path", "#/badges", "#/week"].includes(location.hash)
+          ? location.hash.slice(2)
+          : ""
+      );
   } catch (err) {
     console.error(err);
     app.replaceChildren(
